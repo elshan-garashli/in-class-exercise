@@ -46,6 +46,30 @@
 \textbf{Vorlagen:} \texttt{github.com/github/gitignore} — z.\,B.\ \emph{Node}, \emph{Python}, \emph{LaTeX}, zum Kopieren und Anpassen.
 \end{frame}
 
+\begin{frame}[fragile]{Authentifizierung \& GitHub-Sicherheitsmeldungen}
+\textbf{Git $\leftrightarrow$ GitHub (HTTPS):} Passwort-Login ist abgeschaltet — Sie brauchen einen \textbf{Personal Access Token (PAT)} oder \textbf{SSH-Key}.
+
+\vspace{0.3em}
+\textbf{Typische Fehler im Terminal}
+\begin{itemize}
+\item \texttt{Authentication failed} / \texttt{Invalid username or token} — falscher oder abgelaufener PAT, Tippfehler im Benutzernamen
+\item \texttt{Support for password authentication was removed} — noch Passwort statt Token verwendet
+\item \texttt{Permission denied (publickey)} — SSH-Key fehlt auf GitHub oder falscher Key lokal
+\end{itemize}
+
+\vspace{0.3em}
+\textbf{Was GitHub bei Sicherheitsproblemen meldet}
+\begin{itemize}
+\item \textbf{E-Mail / Benachrichtigung:} z.\,B.\ \emph{„Secret scanning alert“} — API-Key, Token oder Passwort in einem Commit erkannt (auch wenn später gelöscht)
+\item \textbf{Push abgelehnt} (\emph{push protection}): \texttt{remote: error: GH013: ... secret detected ...} — Commit mit Geheimnis wird nicht angenommen
+\item \textbf{Dependabot:} verwundbare Abhängigkeit (\texttt{package.json}, \texttt{requirements.txt}, \ldots) — PR oder Security-Tab im Repo
+\item \textbf{Token läuft ab:} E-Mail von GitHub vor Ablauf eines PAT — sonst plötzlich kein \texttt{push}/\texttt{pull} mehr
+\end{itemize}
+
+\vspace{0.2em}
+\textbf{Was tun?} Geheimnis sofort \textbf{widerrufen/rotieren} (nicht nur aus Git löschen). \texttt{.env} \& Keys in \texttt{.gitignore}; bei Leak: History bereinigen oder Repo-Secret invalidieren — GitHub-Hilfe: \emph{Removing sensitive data}.
+\end{frame}
+
 \begin{frame}[fragile]{Beispiel: PDFs nicht versionieren}
 In vielen LaTeX-Repos (auch hier):
 \begin{verbatim}
