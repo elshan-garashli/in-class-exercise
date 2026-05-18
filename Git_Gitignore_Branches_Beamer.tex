@@ -147,6 +147,54 @@ Die PDF kann noch vom \textbf{vorherigen Branch} stammen (letzter Compile dort) 
 \end{enumerate}
 \end{frame}
 
+\begin{frame}[fragile]{Praktische Übung: Branches (1/2) — Setup \& erster Zweig}
+\small
+\textbf{Ziel:} Branch = eigene Commit-Kette + getrackte Dateien pro Zweig — nicht nur ein Label in Cursor.
+
+\textbf{Vorbereitung:} Übungsrepo öffnen (z.\,B.\ dieses Repo), Terminal oder Git-Panel.
+
+\textbf{Teil A — Ausgangslage}
+\begin{enumerate}
+\item \texttt{git branch} (Stern \texttt{*} = aktiv) oder Branch unten links in Cursor.
+\item \texttt{README.md} öffnen — Inhalt merken; optional \texttt{git log --oneline -3}.
+\end{enumerate}
+
+\textbf{Teil B — Neuen Branch, Änderung nur dort}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item \texttt{git switch -c uebung-mein-zweig}
+\item In \texttt{README.md} eine Zeile ergänzen (z.\,B.\ \emph{„Nur auf uebung-mein-zweig.“}).
+\item \texttt{git add README.md}\\
+\texttt{git commit -m "README nur auf Übungsbranch geändert"}
+\item \texttt{git log --oneline -3} — neuer Commit \textbf{oben}, nur auf diesem Branch.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Praktische Übung: Branches (2/2) — Wechseln, vergleichen, verstehen}
+\textbf{Teil C — Start-Branch (\texttt{master} / \texttt{main})}
+\begin{enumerate}
+\item \texttt{git switch master} \;|\; \texttt{git switch main}
+\item \texttt{README.md} öffnen — Übungszeile \textbf{weg} (Stand von \texttt{master}).
+\end{enumerate}
+
+\textbf{Teil D — Übungsbranch erneut}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item \texttt{git switch uebung-mein-zweig} → Zeile in \texttt{README.md} \textbf{wieder da}.
+\item \texttt{git log --oneline --graph --all -8} — zwei Zweige, getrennte Spitzen.
+\end{enumerate}
+
+\vspace{0.15em}
+\textbf{Kurz diskutieren:}
+\begin{itemize}
+\item Commit aus Teil B: nur auf \texttt{uebung-mein-zweig} — warum nicht auf \texttt{master}?
+\item Parallele Änderungen auf beiden Branches ohne Merge → später Konflikt möglich.
+\item Ignorierte \texttt{*.pdf} beim Wechsel unverändert? (→ PDF-Folien)
+\end{itemize}
+
+\textbf{Takeaway:} \texttt{switch} = getrackte Dateien zum Branch-Stand; Commits bleiben am Zweig, bis \texttt{merge}.
+\end{frame}
+
 \begin{frame}{\texttt{.gitignore} auf verschiedenen Branches}
 \begin{itemize}
 \item \textbf{Braucht jeder Branch eine eigene \texttt{.gitignore}?}\\
